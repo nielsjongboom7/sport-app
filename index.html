@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://intervals.icu https://api.open-meteo.com https://geocoding-api.open-meteo.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Wielrennen">
+<title>Wielrennen</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icoon-180.png">
+<link rel="icon" href="icoon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="main"></div>
+<main id="start" hidden>
+  <img src="icoon.svg" alt="" width="72" height="72">
+  <h1>Wielrennen</h1>
+  <p>Je ritten, training, vorm, fietsweer en onderhoud op één plek.</p>
+  <ol>
+    <li>Maak een gratis account op <a href="https://intervals.icu" target="_blank" rel="noopener">intervals.icu</a> en koppel daar je Garmin.</li>
+    <li>Ga in intervals.icu naar Settings en zoek onderaan bij Developer Settings je API Key.</li>
+    <li>Plak die sleutel hieronder.</li>
+  </ol>
+  <form id="koppel">
+    <label>Sleutel van intervals.icu<input name="key" type="password" autocomplete="off" required></label>
+    <label>Woonplaats voor het weer (mag leeg)<input name="loc" autocomplete="address-level2"></label>
+    <p class="fout" role="alert"></p>
+    <button class="hoofd">Verbinden</button>
+  </form>
+  <a class="vb" href="?voorbeeld">Eerst een voorbeeld bekijken</a>
+  <p class="klein">Je sleutel en gegevens blijven op dit toestel.</p>
+</main>
+<dialog id="venster"></dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
