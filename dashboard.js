@@ -1,11 +1,12 @@
 /* Dashboard-weergave van de web-app; zelfde ontwerp als wielren-card.js in Home Assistant */
-const WIELREN_VERSION = "web 1.0.0";
+const WIELREN_VERSION = "1.1.0";
 
 /* Fietsen en onderdelen worden door app.js ingevuld */
 export let BIKE = "bike:0", BIKES = [], PARTS = [];
 export const configure = (c) => { BIKE = c.bike; BIKES = c.bikes; PARTS = c.parts; };
 /* Pictogrammen: Material Design Icons (Apache 2.0) */
 const MDI = {
+  "shoe-sneaker": "M2 15C2 15 2 12 4 12C4.68 12 5.46 11.95 6.28 11.82C7.2 12.54 8.5 13 10 13H10.25L8.56 11.29C8.91 11.18 9.25 11.05 9.59 10.91L11.5 12.82C11.89 12.74 12.25 12.63 12.58 12.5L10.55 10.45C10.85 10.28 11.14 10.11 11.43 9.91L13.5 12C13.8 11.79 14.04 11.56 14.25 11.32L12.22 9.29C12.46 9.07 12.7 8.83 12.92 8.58L14.79 10.45C14.91 10.14 15 9.83 15 9.5C15 8.65 14.55 7.89 13.84 7.28C13.89 7.19 13.95 7.1 14 7L15.53 6.23C16.38 7.17 18.14 7.84 20.25 7.97L20.3 8H21C21 8 22 9 22 12.5C22 13.07 22 13.57 21.96 14H19C17.9 14 16.58 14.26 15.3 14.5C14.12 14.76 12.9 15 12 15H2M21 17C21 17 21.58 17 21.86 15H19C17 15 14 16 12 16H2.28C2.62 16.6 3.26 17 4 17H21Z",
   "water-outline": "M12,3.77L11.25,4.61C11.25,4.61 9.97,6.06 8.68,7.94C7.39,9.82 6,12.07 6,14.23A6,6 0 0,0 12,20.23A6,6 0 0,0 18,14.23C18,12.07 16.61,9.82 15.32,7.94C14.03,6.06 12.75,4.61 12.75,4.61L12,3.77M12,6.9C12.44,7.42 12.84,7.85 13.68,9.07C14.89,10.83 16,13.07 16,14.23C16,16.45 14.22,18.23 12,18.23C9.78,18.23 8,16.45 8,14.23C8,13.07 9.11,10.83 10.32,9.07C11.16,7.85 11.56,7.42 12,6.9Z",
   "link-variant": "M10.59,13.41C11,13.8 11,14.44 10.59,14.83C10.2,15.22 9.56,15.22 9.17,14.83C7.22,12.88 7.22,9.71 9.17,7.76V7.76L12.71,4.22C14.66,2.27 17.83,2.27 19.78,4.22C21.73,6.17 21.73,9.34 19.78,11.29L18.29,12.78C18.3,11.96 18.17,11.14 17.89,10.36L18.36,9.88C19.54,8.71 19.54,6.81 18.36,5.64C17.19,4.46 15.29,4.46 14.12,5.64L10.59,9.17C9.41,10.34 9.41,12.24 10.59,13.41M13.41,9.17C13.8,8.78 14.44,8.78 14.83,9.17C16.78,11.12 16.78,14.29 14.83,16.24V16.24L11.29,19.78C9.34,21.73 6.17,21.73 4.22,19.78C2.27,17.83 2.27,14.66 4.22,12.71L5.71,11.22C5.7,12.04 5.83,12.86 6.11,13.65L5.64,14.12C4.46,15.29 4.46,17.19 5.64,18.36C6.81,19.54 8.71,19.54 9.88,18.36L13.41,14.83C14.59,13.66 14.59,11.76 13.41,10.59C13,10.2 13,9.56 13.41,9.17Z",
   "tire": "M19.66 9.64L19.3 8.7L21.16 8C20.24 5.88 18.6 4.18 16.54 3.14L15.74 4.92L14.82 4.5L15.62 2.7C14.5 2.26 13.28 2 12 2C10.94 2 9.92 2.22 8.96 2.5L9.64 4.34L8.7 4.7L8 2.84C5.88 3.76 4.18 5.4 3.14 7.46L4.92 8.26L4.5 9.18L2.7 8.38C2.26 9.5 2 10.72 2 12C2 13.06 2.22 14.08 2.5 15.04L4.34 14.36L4.7 15.3L2.84 16C3.76 18.12 5.4 19.82 7.46 20.86L8.26 19.08L9.18 19.5L8.38 21.3C9.5 21.74 10.72 22 12 22C13.06 22 14.08 21.78 15.04 21.5L14.36 19.66L15.3 19.3L16 21.16C18.12 20.24 19.82 18.6 20.86 16.54L19.08 15.74L19.5 14.82L21.3 15.62C21.74 14.5 22 13.28 22 12C22 10.94 21.78 9.92 21.5 8.96L19.66 9.64M14.3 17.54C11.24 18.8 7.72 17.36 6.46 14.3S6.64 7.72 9.7 6.46 16.28 6.64 17.54 9.7C18.82 12.76 17.36 16.28 14.3 17.54Z",
@@ -15,7 +16,7 @@ const MDI = {
   "cog-outline": "M12,8A4,4 0 0,1 16,12A4,4 0 0,1 12,16A4,4 0 0,1 8,12A4,4 0 0,1 12,8M12,10A2,2 0 0,0 10,12A2,2 0 0,0 12,14A2,2 0 0,0 14,12A2,2 0 0,0 12,10M10,22C9.75,22 9.54,21.82 9.5,21.58L9.13,18.93C8.5,18.68 7.96,18.34 7.44,17.94L4.95,18.95C4.73,19.03 4.46,18.95 4.34,18.73L2.34,15.27C2.21,15.05 2.27,14.78 2.46,14.63L4.57,12.97L4.5,12L4.57,11L2.46,9.37C2.27,9.22 2.21,8.95 2.34,8.73L4.34,5.27C4.46,5.05 4.73,4.96 4.95,5.05L7.44,6.05C7.96,5.66 8.5,5.32 9.13,5.07L9.5,2.42C9.54,2.18 9.75,2 10,2H14C14.25,2 14.46,2.18 14.5,2.42L14.87,5.07C15.5,5.32 16.04,5.66 16.56,6.05L19.05,5.05C19.27,4.96 19.54,5.05 19.66,5.27L21.66,8.73C21.79,8.95 21.73,9.22 21.54,9.37L19.43,11L19.5,12L19.43,13L21.54,14.63C21.73,14.78 21.79,15.05 21.66,15.27L19.66,18.73C19.54,18.95 19.27,19.04 19.05,18.95L16.56,17.95C16.04,18.34 15.5,18.68 14.87,18.93L14.5,21.58C14.46,21.82 14.25,22 14,22H10M11.25,4L10.88,6.61C9.68,6.86 8.62,7.5 7.85,8.39L5.44,7.35L4.69,8.65L6.8,10.2C6.4,11.37 6.4,12.64 6.8,13.8L4.68,15.36L5.43,16.66L7.86,15.62C8.63,16.5 9.68,17.14 10.87,17.38L11.24,20H12.76L13.13,17.39C14.32,17.14 15.37,16.5 16.14,15.62L18.57,16.66L19.32,15.36L17.2,13.81C17.6,12.64 17.6,11.37 17.2,10.2L19.31,8.65L18.56,7.35L16.15,8.39C15.38,7.5 14.32,6.86 13.12,6.62L12.75,4H11.25Z",
   "refresh": "M17.65,6.35C16.2,4.9 14.21,4 12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20C15.73,20 18.84,17.45 19.73,14H17.65C16.83,16.33 14.61,18 12,18A6,6 0 0,1 6,12A6,6 0 0,1 12,6C13.66,6 15.14,6.69 16.22,7.78L13,11H20V4L17.65,6.35Z"
 };
-const svg = (n) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="${MDI[n] || ""}"/></svg>`;
+export const svg = (n) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="${MDI[n] || ""}"/></svg>`;
 const IC = { refresh: svg("refresh"), settings: svg("cog-outline") };
 
 const WX = "weather.forecast_thuis";
@@ -39,7 +40,7 @@ export const nf = (v, d = 0) => (v == null || isNaN(v) ? "–" : Number(v).toLoc
 const num = (v) => { const x = parseFloat(v); return isNaN(x) ? null : x; };
 export const dur = (s) => { if (s == null) return "–"; const m = Math.round(s / 60), h = Math.floor(m / 60); return h ? `${h}:${String(m % 60).padStart(2, "0")} u` : `${m} min`; };
 const pd = (v) => (v instanceof Date ? v : new Date(String(v || "").replace(" ", "T")));
-const day = (d) => d.toLocaleDateString("nl-NL", { weekday: "short", day: "numeric", month: "short" });
+export const day = (d) => d.toLocaleDateString("nl-NL", { weekday: "short", day: "numeric", month: "short" });
 export const ymd = (d) => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
 export const cleanName = (n) => String(n || "").replace(/^.*? - (JOIN Cycling - )?/, "").replace(/^JOIN Cycling - /, "") || "Rit";
 export const relDay = (d) => {
@@ -100,12 +101,12 @@ export class WielrenCard extends HTMLElement {
     if (!this._hass) return;
     if (!this.shadowRoot) this.attachShadow({ mode: "open" });
     const now = new Date();
-    const head = `<header><div class="date">${esc(now.toLocaleDateString("nl-NL", { weekday: "long", day: "numeric", month: "long" }))}</div><h1>Wielrennen</h1><div class="hb"><button data-act="refresh" aria-label="Vernieuwen">${IC.refresh}</button><button data-act="settings" aria-label="Instellingen">${IC.settings}</button></div></header>`;
+    const head = `<header><div class="date">${esc(now.toLocaleDateString("nl-NL", { weekday: "long", day: "numeric", month: "long" }))}</div><h1>${this._title()}</h1><div class="hb"><button data-act="refresh" aria-label="Vernieuwen">${IC.refresh}</button><button data-act="settings" aria-label="Instellingen">${IC.settings}</button></div></header>`;
     if (this.shadowRoot.querySelector(".pbtn.armed")) { clearTimeout(this._late); this._late = setTimeout(() => this._render(), 3600); return; }
     this.shadowRoot.innerHTML = `<style>${CSS}</style><div class="wr">${head}<div class="grid">
-      <div class="col">${this._workout()}${this._weather()}${this._week()}${this._ride()}</div>
-      <div class="col">${this._goals()}${this._form()}${this._parts()}${this._bikes()}</div>
-    </div><div class="foot">Wielrennen · v${WIELREN_VERSION} · gegevens van intervals.icu</div></div>`;
+      <div class="col">${this._workout()}${this._weather()}${this._week()}${this._ride()}${this._left()}</div>
+      <div class="col">${this._goals()}${this._right()}${this._form()}${this._parts()}${this._bikes()}</div>
+    </div><div class="foot">Sport App · v${WIELREN_VERSION} · gegevens van intervals.icu</div></div>`;
     this.shadowRoot.querySelectorAll("[data-more]").forEach((el) => el.addEventListener("click", () => this._more(el.dataset.more)));
     this.shadowRoot.querySelectorAll("[data-form]").forEach((el) => el.addEventListener("click", () => { this._fk = el.dataset.form; this._render(); }));
     this.shadowRoot.querySelectorAll("[data-wx]").forEach((el) => el.addEventListener("click", () => { this._wd = +el.dataset.wx; this._render(); }));
@@ -212,22 +213,27 @@ export class WielrenCard extends HTMLElement {
   }
 
   /* ---- doelen ---- */
-  _goalKm(k) {
+  /* plek voor extra blokken (hardlopen) in app.js */
+  _title() { return "Sport App"; }
+  _weekLabel() { return "Laatste 7 dagen"; }
+  _left() { return ""; }
+  _right() { return ""; }
+  _goalKm(k, acts = this._acts()) {
     const n = new Date(), st = new Date(n.getFullYear(), k === "jaar" ? 0 : n.getMonth(), k === "week" ? n.getDate() - ((n.getDay() + 6) % 7) : 1);
-    const rides = this._acts().filter((a) => a.d >= st).reduce((s, a) => s + (a.distance || 0), 0) / 1000;
+    const rides = acts.filter((a) => a.d >= st).reduce((s, a) => s + (a.distance || 0), 0) / 1000;
     return k === "week" ? rides : Math.max(rides, this._v(`sensor.fiets_km_${k}`) || 0);
   }
-  _goals() {
+  _goals(acts = this._acts(), pre = "fiets", label = "Doelen") {
     const n = new Date(), yl = new Date(n.getFullYear(), 1, 29).getMonth() === 1 ? 366 : 365;
     const part = { week: (((n.getDay() + 6) % 7) + 1) / 7, maand: n.getDate() / new Date(n.getFullYear(), n.getMonth() + 1, 0).getDate(),
       jaar: (Math.floor((new Date(n.getFullYear(), n.getMonth(), n.getDate(), 12) - new Date(n.getFullYear(), 0, 1)) / 864e5) + 1) / yl };
-    const data = GOALS.map((g) => ({ ...g, km: this._goalKm(g.k), doel: this._v(`input_number.fiets_doel_${g.k}`) || 1 }));
+    const data = GOALS.map((g) => ({ ...g, km: this._goalKm(g.k, acts), doel: this._v(`input_number.${pre}_doel_${g.k}`) || 1 }));
     const rings = data.map((g, i) => { const r = 62 - i * 17, c = 2 * Math.PI * r, p = Math.min(1, g.km / g.doel);
       return `<circle cx="75" cy="75" r="${r}" fill="none" stroke="${g.c}" stroke-opacity=".2" stroke-width="14"/>${p > 0.001 ? `<circle cx="75" cy="75" r="${r}" fill="none" stroke="${g.c}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${(p * c).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 75 75)"/>` : ""}`; }).join("");
     const rows = data.map((g) => { const diff = g.km - g.doel * part[g.k];
       const sub = g.km >= g.doel ? "Doel gehaald" : `nog ${nf(g.doel - g.km)} km · ${diff >= 0 ? "op schema" : `${nf(-diff)} km achter`}`;
-      return `<div class="gl lnk" data-more="input_number.fiets_doel_${g.k}"><em style="color:${g.c}">${g.n}</em><b>${nf(g.km, g.km < 100 ? 1 : 0)}<small> / ${nf(g.doel)} km</small></b><span>${sub}</span></div>`; }).join("");
-    return `<section class="card"><div class="lbl pk">Doelen</div><div class="goals"><svg viewBox="0 0 150 150" role="img" aria-label="Voortgang van je kilometerdoelen">${rings}</svg><div class="gls">${rows}</div></div></section>`;
+      return `<div class="gl lnk" data-more="input_number.${pre}_doel_${g.k}"><em style="color:${g.c}">${g.n}</em><b>${nf(g.km, g.km < 100 ? 1 : 0)}<small> / ${nf(g.doel)} km</small></b><span>${sub}</span></div>`; }).join("");
+    return `<section class="card"><div class="lbl pk">${label}</div><div class="goals"><svg viewBox="0 0 150 150" role="img" aria-label="Voortgang van je kilometerdoelen">${rings}</svg><div class="gls">${rows}</div></div></section>`;
   }
 
   /* ---- vormverloop ---- */
@@ -271,7 +277,7 @@ export class WielrenCard extends HTMLElement {
       return `<div class="bar" title="${esc(day(a.d))} · ${nf((a.distance || 0) / 1000, 1)} km"><i style="height:${h}px" class="${indoor ? "in" : ""}"></i><span>${esc(a.d.toLocaleDateString("nl-NL", { day: "numeric" }))}</span></div>`;
     }).join("");
     return `<section class="card">
-      <div class="row"><div class="lbl gr">Laatste 7 dagen</div><div class="mute small">${wk.length} ${wk.length === 1 ? "rit" : "ritten"}</div></div>
+      <div class="row"><div class="lbl gr">${this._weekLabel()}</div><div class="mute small">${wk.length} ${wk.length === 1 ? "rit" : "ritten"}</div></div>
       <div class="tiles">
         <div><b class="gr">${nf(km, km < 100 ? 1 : 0)}</b><small>km</small><em>Afstand</em></div>
         <div><b class="bl">${sec ? dur(sec).replace(" u", "").replace(" min", "") : "0"}</b><small>${sec >= 3600 ? "uur" : "min"}</small><em>Tijd</em></div>
@@ -312,8 +318,7 @@ export class WielrenCard extends HTMLElement {
       ${zbar}
     </section>`;
   }
-  _route() {
-    const r = this._s(G + "last_activity_route")?.attributes;
+  _route(r = this._s(G + "last_activity_route")?.attributes, name = this._a(G + "last_activity", "activityName")) {
     const pts = r?.polyline;
     if (!Array.isArray(pts) || pts.length < 2) return "";
     const step = Math.max(1, Math.floor(pts.length / 400));
@@ -326,7 +331,7 @@ export class WielrenCard extends HTMLElement {
     const ox = (W - (maxx - minx) * s) / 2, oy = (H - (maxy - miny) * s) / 2;
     const P = xs.map((x, i) => `${((x - minx) * s + ox).toFixed(1)},${((ys[i] - miny) * s + oy).toFixed(1)}`);
     const [sx, sy] = P[0].split(","), [ex, ey] = P[P.length - 1].split(",");
-    const same = r.activity_name && this._a(G + "last_activity", "activityName") === r.activity_name;
+    const same = r.activity_name && name === r.activity_name;
     return `<div class="route"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">
       <defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#30d158"/><stop offset="1" stop-color="#ffd60a"/></linearGradient></defs>
       <polyline points="${P.join(" ")}" fill="none" stroke="url(#rg)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
@@ -438,6 +443,7 @@ h3 { margin:6px 0 10px; font-size:20px; font-weight:600; }
 .bar { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:4px; height:100%; }
 .bar i { display:block; width:100%; max-width:22px; border-radius:6px; background:var(--gr); }
 .bar i.in { background:var(--bl); }
+.bar i.run { background:var(--or); }
 .bar span { font-size:11px; color:var(--mute); }
 .legend { display:flex; gap:14px; margin-top:8px; font-size:12px; color:var(--mute); }
 .legend i { display:inline-block; width:8px; height:8px; border-radius:2px; margin-right:5px; }
